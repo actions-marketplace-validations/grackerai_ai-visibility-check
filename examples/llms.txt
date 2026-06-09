@@ -1,0 +1,14 @@
+# Example Company
+
+> Example builds developer tools for B2B SaaS teams.
+
+Example helps engineering teams ship faster with reliable infrastructure.
+
+## Docs
+
+- [Getting Started](https://example.com/docs/start): Quickstart guide
+- [API Reference](https://example.com/docs/api): Full REST API
+
+## Optional
+
+- [Changelog](https://example.com/changelog): Release notes

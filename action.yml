@@ -1,0 +1,58 @@
+name: 'GrackerAI AI Visibility Check'
+description: 'Catch AI-visibility regressions in CI: blocked AI crawlers, malformed llms.txt, and pages missing structured data.'
+author: 'GrackerAI'
+
+branding:
+  icon: 'eye'
+  color: 'purple'
+
+inputs:
+  robots:
+    description: 'Path or URL to robots.txt. Reports which AI crawlers are allowed or blocked.'
+    required: false
+    default: ''
+  llms-txt:
+    description: 'Path or URL to llms.txt. Validates it against the llmstxt.org structure.'
+    required: false
+    default: ''
+  pages:
+    description: 'Comma/space separated HTML file paths or URLs to check for JSON-LD structured data.'
+    required: false
+    default: ''
+  crawlers:
+    description: 'Override the list of AI crawler user-agents to check (comma/space separated).'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Minimum severity that fails the build: error, warning, or never.'
+    required: false
+    default: 'warning'
+
+outputs:
+  result:
+    description: 'pass or fail'
+    value: ${{ steps.check.outputs.result }}
+  errors:
+    description: 'Number of errors found.'
+    value: ${{ steps.check.outputs.errors }}
+  warnings:
+    description: 'Number of warnings found.'
+    value: ${{ steps.check.outputs.warnings }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+    - name: Run AI visibility check
+      id: check
+      shell: bash
+      run: >
+        python "${{ github.action_path }}/validate.py"
+        --robots "${{ inputs.robots }}"
+        --llms-txt "${{ inputs.llms-txt }}"
+        --pages "${{ inputs.pages }}"
+        --crawlers "${{ inputs.crawlers }}"
+        --fail-on "${{ inputs.fail-on }}"
